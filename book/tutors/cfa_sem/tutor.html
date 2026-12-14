@@ -61,7 +61,8 @@ button.b.o{background:none;color:var(--cob)}
 button.b:disabled{opacity:.5;cursor:default}
 .quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.qk{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}.qk:hover{border-color:var(--cob)}.qk:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
 .hint{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
-#off{display:none;margin:0 max(3vw,16px) 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--zone);font-size:14px}
+#offx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--mute)}
+#off{position:relative;padding-right:36px!important;display:none;margin:0 max(3vw,16px) 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--zone);font-size:14px}
 #pick{display:none}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}aside{display:none}#pick{display:block;width:100%;margin-top:10px;min-height:44px;font:16px Inter,sans-serif;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.bar{grid-template-columns:minmax(0,1fr)}.m{max-width:100%}}
 @media(prefers-reduced-motion:no-preference){.m{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
@@ -75,7 +76,7 @@ button.b:disabled{opacity:.5;cursor:default}
 <section class="chat">
 <div class="task"><div class="ex" id="ex"></div><h2 id="tt"></h2><p id="td"></p><p class="read" id="rd"></p><p class="docs" id="dc"></p><select id="pick" aria-label="Choose step"></select></div>
 <div id="log" aria-live="polite"></div>
-<div id="off">The built-in tutor isn't available in this view. Use "Copy tutor prompt" and paste it as the first message in Claude or ChatGPT, then work through the same steps there. <button class="b o" id="copy2">Copy tutor prompt</button></div>
+<div id="off"><button id="offx" aria-label="Close this notice" title="Close">×</button>The built-in tutor can't reach Claude in this view yet. Check that you opened the "Open in Claude" link (not a downloaded copy) and are signed in to claude.ai in this browser, then reload. Privacy blockers or strict tracking protection can also stop it: try another browser or a private window without extensions. Or use "Copy tutor prompt" and paste it as the first message in any chatbot (ChatGPT, Gemini, Claude, ...), then work through the same steps there. <button class="b o" id="copy2">Copy tutor prompt</button></div>
 <form class="bar" id="f"><textarea id="q" placeholder="Paste your code, output or error, or ask a question" aria-label="Message to tutor"></textarea><div class="btns"><button class="b" id="send" type="submit">Send</button><button class="b o" id="next" type="button">Step done, next</button></div><div class="quick" role="group" aria-label="Quick actions"><button type="button" class="qk" data-q="check">✅ Check my answer</button><button type="button" class="qk" data-q="hint">💡 Hint</button><button type="button" class="qk" data-q="stuck">✋ I'm stuck</button><button type="button" class="qk" data-q="term">❓ Explain a term</button></div><p class="hint">Enter sends, Shift+Enter makes a new line. Try first, then ask: the tutor gives hints before answers.</p></form>
 </section>
 </main>
@@ -126,7 +127,9 @@ function preamble(){
 }
 async function ask(text){
   if(busy||!text.trim())return;
+  if(!sample&&window.claude&&window.claude.use){try{sample=await window.claude.use('sample')}catch(e){}}
   if(!sample){$('off').style.display='block';return}
+  $('off').style.display='none';
   const c=st.chats[st.cur]=st.chats[st.cur]||[];
   c.push({role:'user',content:text});save();renderLog();
   busy=true;$('send').disabled=true;
@@ -149,7 +152,11 @@ async function cp(btn){const t=D.paste;const old=btn.textContent;try{await navig
 $('copy').addEventListener('click',e=>cp(e.currentTarget));$('copy2').addEventListener('click',e=>cp(e.currentTarget));
 renderSteps();renderLog();
 const off=()=>{$('off').style.display='block'};
-const init=n=>{if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{sample=s;if(!s)off()}).catch(off)}else if(n<20)setTimeout(()=>init(n+1),150);else off()};
+const on=()=>{$('off').style.display='none'};
+$('offx').addEventListener('click',on);
+// window.claude and the tutor can take a while to arrive: keep looking for 60 s, show the notice after 5 s,
+// and hide it again as soon as the tutor is available. Sending a message also tries again.
+const init=n=>{if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{if(s){sample=s;on()}else off()}).catch(off)}else{if(n===33)off();if(n<400)setTimeout(()=>init(n+1),150)}};
 init(0);
 }
 </script>
