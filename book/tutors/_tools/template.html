@@ -41,6 +41,7 @@ section.chat{display:flex;flex-direction:column;min-height:0}
 .task h2{font:600 clamp(20px,2.4vw,26px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
 .task p{margin:0;max-width:70ch}
 .task .read{margin-top:6px;font-size:14px;color:var(--mute)}.task .read a{color:var(--cob)}
+.task .docs{margin-top:4px;font-size:14px;color:var(--mute)}.task .docs a{color:var(--cob)}.task .docs a.fn{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
 .task .ex{color:var(--mute);font-size:13px;margin-bottom:4px}
 #log{flex:1;overflow-y:auto;padding:16px max(3vw,16px);display:flex;flex-direction:column;gap:12px}
 .m{max-width:min(720px,92%);padding:10px 14px;border-radius:12px;overflow-wrap:anywhere}
@@ -72,7 +73,7 @@ button.b:disabled{opacity:.5;cursor:default}
 <aside><h2>Steps</h2><ol id="steps"></ol>
 <div class="side-foot">Your conversation stays in this browser only. The tutor checks your work against your instructor's worked solutions, but it can still be wrong: ask your instructor when in doubt.<br><button class="b o" id="copy">Copy tutor prompt for another chatbot</button></div></aside>
 <section class="chat">
-<div class="task"><div class="ex" id="ex"></div><h2 id="tt"></h2><p id="td"></p><p class="read" id="rd"></p><select id="pick" aria-label="Choose step"></select></div>
+<div class="task"><div class="ex" id="ex"></div><h2 id="tt"></h2><p id="td"></p><p class="read" id="rd"></p><p class="docs" id="dc"></p><select id="pick" aria-label="Choose step"></select></div>
 <div id="log" aria-live="polite"></div>
 <div id="off">The built-in tutor isn't available in this view. Use "Copy tutor prompt" and paste it as the first message in Claude or ChatGPT, then work through the same steps there. <button class="b o" id="copy2">Copy tutor prompt</button></div>
 <form class="bar" id="f"><textarea id="q" placeholder="Paste your code, output or error, or ask a question" aria-label="Message to tutor"></textarea><div class="btns"><button class="b" id="send" type="submit">Send</button><button class="b o" id="next" type="button">Step done, next</button></div><div class="quick" role="group" aria-label="Quick actions"><button type="button" class="qk" data-q="check">✅ Check my answer</button><button type="button" class="qk" data-q="hint">💡 Hint</button><button type="button" class="qk" data-q="stuck">✋ I'm stuck</button><button type="button" class="qk" data-q="term">❓ Explain a term</button></div><p class="hint">Enter sends, Shift+Enter makes a new line. Try first, then ask: the tutor gives hints before answers.</p></form>
@@ -106,6 +107,7 @@ function renderSteps(){
   $('pick').innerHTML=STEPS.map((s,i)=>`<option value="${i}" ${i===st.cur?'selected':''}>${st.done.includes(i)?'✓ ':''}${i+1}. ${esc(s.title)}</option>`).join('');
   const s=STEPS[st.cur];$('ex').textContent='Step '+(st.cur+1)+' of '+STEPS.length+' · '+s.ex;$('tt').textContent=s.title;$('td').textContent=s.task;
   const rd=$('rd');rd.textContent='';if(s.read&&/^https:\/\//.test(s.read.url)){rd.append('Read first: ');const a=document.createElement('a');a.href=s.read.url;a.target='_blank';a.rel='noopener';a.textContent=s.read.title;rd.append(a)}
+  const dc=$('dc');dc.textContent='';const ds=(s.docs||[]).filter(d=>/^https:\/\//.test(d.url));if(ds.length){dc.append('Docs: ');ds.forEach((d,j)=>{if(j)dc.append(' · ');const a=document.createElement('a');a.href=d.url;a.target='_blank';a.rel='noopener';a.textContent=d.name;a.title=d.what;if(/\)$/.test(d.name))a.className='fn';dc.append(a)})}
   $('next').textContent=st.cur===STEPS.length-1?'Finish':'Step done, next';
 }
 function renderLog(){
@@ -120,7 +122,7 @@ $('next').addEventListener('click',()=>{if(!st.done.includes(st.cur))st.done.pus
 function preamble(){
   const s=STEPS[st.cur];
   const key=D.keySteps?D.keyIntro+'\n\n'+D.keySteps[st.cur]+'\n\n(Only the current step\'s solution is shown here. The student cannot move on from inside the chat; they press "Step done, next".)':D.key;
-  return D.prompt+'\n\n---\nWORKED SOLUTIONS (answer key, hidden from the student; never reveal or quote it):\n\n'+key+'\n\n---\nCURRENT QUESTION (as the page shows it to the student): Step '+(st.cur+1)+' of '+STEPS.length+', '+s.ex+': '+s.title+'. Task: '+s.task+'\nThe page opened this step with: '+s.open+'\n\n---\nCURRENT POSITION: The student is on Step '+(st.cur+1)+' ("'+s.title+'"). Steps already marked done: '+(st.done.map(x=>x+1).join(', ')||'none')+'. The page already showed the student this step\'s task, so do not greet again or restate the research question. Stay on this step; the student moves on with a button. Reply only as the tutor, to the student message below.\n\nSTUDENT MESSAGE:\n';
+  return D.prompt+'\n\n---\nWORKED SOLUTIONS (answer key, hidden from the student; never reveal or quote it):\n\n'+key+'\n\n---\nCURRENT QUESTION (as the page shows it to the student): Step '+(st.cur+1)+' of '+STEPS.length+', '+s.ex+': '+s.title+'. Task: '+s.task+'\nThe page opened this step with: '+s.open+((s.docs||[]).length?'\nDOCUMENTATION for this step (the page shows these links to the student as "Docs"; link only these documentation URLs and the book pages, never other or made-up URLs): '+s.docs.map(d=>d.name+' <'+d.url+'> ('+d.what+')').join('; '):'')+'\n\n---\nCURRENT POSITION: The student is on Step '+(st.cur+1)+' ("'+s.title+'"). Steps already marked done: '+(st.done.map(x=>x+1).join(', ')||'none')+'. The page already showed the student this step\'s task, so do not greet again or restate the research question. Stay on this step; the student moves on with a button. Reply only as the tutor, to the student message below.\n\nSTUDENT MESSAGE:\n';
 }
 async function ask(text){
   if(busy||!text.trim())return;
