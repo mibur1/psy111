@@ -61,6 +61,7 @@ button.b.o{background:none;color:var(--cob)}
 button.b:disabled{opacity:.5;cursor:default}
 .quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.qk{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}.qk:hover{border-color:var(--cob)}.qk:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
 .hint{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
+#diag{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
 #offx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--mute)}
 #off{position:relative;padding-right:36px!important;display:none;margin:0 max(3vw,16px) 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--zone);font-size:14px}
 #pick{display:none}
@@ -72,11 +73,11 @@ button.b:disabled{opacity:.5;cursor:default}
 <header><h1>PSY111 Tutor: polynomial regression</h1><p>How does stress change over 30 days of therapy? Fit linear and polynomial models and read their residuals, one step at a time.</p></header>
 <main>
 <aside><h2>Steps</h2><ol id="steps"></ol>
-<div class="side-foot">Your conversation stays in this browser only. The tutor checks your work against your instructor's worked solutions, but it can still be wrong: ask your instructor when in doubt.<br><button class="b o" id="copy">Copy tutor prompt for another chatbot</button></div></aside>
+<div class="side-foot">Your conversation stays in this browser only. The tutor checks your work against your instructor's worked solutions, but it can still be wrong: ask your instructor when in doubt.<br><button class="b o" id="copy">Copy tutor prompt for another chatbot</button><br><button class="b o" id="wipe" style="margin-top:8px">Start over (clear my chat)</button></div></aside>
 <section class="chat">
 <div class="task"><div class="ex" id="ex"></div><h2 id="tt"></h2><p id="td"></p><p class="read" id="rd"></p><p class="docs" id="dc"></p><select id="pick" aria-label="Choose step"></select></div>
 <div id="log" aria-live="polite"></div>
-<div id="off"><button id="offx" aria-label="Close this notice" title="Close">×</button>The built-in tutor can't reach Claude in this view yet. Check that you opened the "Open in Claude" link (not a downloaded copy) and are signed in to claude.ai in this browser, then reload. Privacy blockers or strict tracking protection can also stop it: try another browser or a private window without extensions. Or use "Copy tutor prompt" and paste it as the first message in any chatbot (ChatGPT, Gemini, Claude, ...), then work through the same steps there. <button class="b o" id="copy2">Copy tutor prompt</button></div>
+<div id="off"><button id="offx" aria-label="Close this notice" title="Close">×</button><b>To chat with the tutor, make your own copy of this page.</b> Click the <b>…</b> menu next to the page title at the top, choose <b>Duplicate</b>, and use the tutor in your copy (you need to be signed in to claude.ai). The chat only works in a page you own. Alternatively, press "Copy tutor prompt" and paste it as the first message of a new chat in any chatbot. <button class="b o" id="copy2">Copy tutor prompt</button><small id="diag"></small></div>
 <form class="bar" id="f"><textarea id="q" placeholder="Paste your code, output or error, or ask a question" aria-label="Message to tutor"></textarea><div class="btns"><button class="b" id="send" type="submit">Send</button><button class="b o" id="next" type="button">Step done, next</button></div><div class="quick" role="group" aria-label="Quick actions"><button type="button" class="qk" data-q="check">✅ Check my answer</button><button type="button" class="qk" data-q="hint">💡 Hint</button><button type="button" class="qk" data-q="stuck">✋ I'm stuck</button><button type="button" class="qk" data-q="term">❓ Explain a term</button></div><p class="hint">Enter sends, Shift+Enter makes a new line. Try first, then ask: the tutor gives hints before answers.</p></form>
 </section>
 </main>
@@ -128,7 +129,7 @@ function preamble(){
 async function ask(text){
   if(busy||!text.trim())return;
   if(!sample&&window.claude&&window.claude.use){try{sample=await window.claude.use('sample')}catch(e){}}
-  if(!sample){$('off').style.display='block';return}
+  if(!sample){$('diag').textContent=$('diag').textContent||'Details for support: Claude not available when sending';$('off').style.display='block';return}
   $('off').style.display='none';
   const c=st.chats[st.cur]=st.chats[st.cur]||[];
   c.push({role:'user',content:text});save();renderLog();
@@ -151,12 +152,16 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefau
 async function cp(btn){const t=D.paste;const old=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied';}catch(e){btn.textContent='Copy blocked here';}setTimeout(()=>{btn.textContent=old},2000)}
 $('copy').addEventListener('click',e=>cp(e.currentTarget));$('copy2').addEventListener('click',e=>cp(e.currentTarget));
 renderSteps();renderLog();
-const off=()=>{$('off').style.display='block'};
+const t0=Date.now();let why='waiting for Claude';
+const diag=()=>{$('diag').textContent='Details for support: '+why+' · '+Math.round((Date.now()-t0)/1000)+' s after load · framed: '+(window.top!==window.self?'yes':'no')};
+const off=()=>{diag();$('off').style.display='block'};
 const on=()=>{$('off').style.display='none'};
 $('offx').addEventListener('click',on);
+// Clearing needs two clicks, so one slip does not lose a conversation.
+$('wipe').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){try{localStorage.removeItem('psy111-polynomial-regression')}catch(x){}st.cur=0;st.done=[];st.chats={};delete b.dataset.sure;b.textContent='Start over (clear my chat)';renderSteps();renderLog()}else{b.dataset.sure='1';b.textContent='Click again to clear everything';setTimeout(()=>{delete b.dataset.sure;b.textContent='Start over (clear my chat)'},4000)}});
 // window.claude and the tutor can take a while to arrive: keep looking for 60 s, show the notice after 5 s,
 // and hide it again as soon as the tutor is available. Sending a message also tries again.
-const init=n=>{if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{if(s){sample=s;on()}else off()}).catch(off)}else{if(n===33)off();if(n<400)setTimeout(()=>init(n+1),150)}};
+const init=n=>{if(window.claude&&window.claude.use){why='asked Claude, no answer yet';window.claude.use('sample').then(s=>{if(s){sample=s;on()}else{why='Claude answered: not available in this view (use resolved null)';off()}}).catch(e=>{why='Claude lookup failed: '+String(e&&(e.code||e.message)||e).slice(0,80);off()})}else{if(n>=33){why='window.claude is missing';off()}if(n<400)setTimeout(()=>init(n+1),150)}};
 init(0);
 }
 </script>

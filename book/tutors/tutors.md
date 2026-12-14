@@ -15,13 +15,13 @@ The tutor can still be wrong. If something looks off, ask in class.
 
 1. Read the chapter first, then open its exercise notebook next to the tutor. Each step in the tutor links to the part of the chapter it needs.
 2. Choose one way to run the tutor. Both use the same instructions and answer key.
-   - **Claude tutor page**: opens in Claude (needs a free claude.ai account). Steps on the left, chat on the right, buttons for hints and checks.
+   - **Claude tutor page**: opens in Claude (needs a free claude.ai account). Steps on the left, chat on the right, buttons for hints and checks. The chat only answers in a page you own, so **make your own copy first**: sign in, open the tutor, click the **…** menu next to the page title, choose **Duplicate**, and work in your copy. Your copy does not receive later updates; duplicate the tutor again if it has changed.
    - **Any chatbot**: download the topic's **tutor file** from its card below, paste the whole text as your first message in ChatGPT, Gemini, Claude, Copilot or another assistant, and start. Use this if you prefer another assistant or reach the free limits of one. If the chat gets long, start a new one, paste the file again and say which step you are on.
 3. Work through the steps. Paste your code, output or error messages, and explain your thinking.
 
 ## Tutors by topic
 
-Each card has two ways in: **Open in Claude** for the tutor page, or **Tutor file** to paste into any chatbot.
+Each card has two ways in: **Open in Claude** for the tutor page (then **… → Duplicate** to get your own copy with a working chat), or **Tutor file** to paste into any chatbot.
 
 ### Introduction to Python
 
