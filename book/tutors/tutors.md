@@ -13,48 +13,55 @@ The tutor can still be wrong. If something looks off, ask in class.
 
 ## How to use a tutor
 
-1. Read the chapter first, then open its exercise notebook next to the tutor. Each step in the tutor links to the part of the chapter it needs.
-2. Choose one way to run the tutor. Both use the same instructions and answer key.
-   - **Claude tutor page**: opens in Claude (needs a free claude.ai account). Steps on the left, chat on the right, buttons for hints and checks. The chat only answers in a page you own, so **make your own copy first**: sign in, open the tutor, click the **…** menu next to the page title, choose **Duplicate**, and work in your copy. Your copy does not receive later updates; duplicate the tutor again if it has changed.
-   - **Any chatbot**: download the topic's **tutor file** from its card below, paste the whole text as your first message in ChatGPT, Gemini, Claude, Copilot or another assistant, and start. Use this if you prefer another assistant or reach the free limits of one. If the chat gets long, start a new one, paste the file again and say which step you are on.
-3. Work through the steps. Paste your code, output or error messages, and explain your thinking.
+:::{tip} How to start a tutor
+1. **Open a tutor** from the cards below and sign in to [claude.ai](https://claude.ai) (a free account is enough).
+2. Click **⋯** next to the page title at the top and choose **Duplicate**. The chat only answers in a page you own, so this gives you your own copy.
+3. **Chat with the tutor in your copy.** Steps are on the left, the chat on the right, with buttons for hints and checks.
+:::
+
+Read the chapter first, then keep its exercise notebook open next to the tutor: each step links to the part of the chapter it needs. Paste your code, output or error messages, and explain your thinking. Your copy does not receive later updates, so duplicate the tutor again if it has changed.
 
 ## Tutors by topic
 
-Each card has two ways in: **Open in Claude** for the tutor page (then **… → Duplicate** to get your own copy with a working chat), or **Tutor file** to paste into any chatbot.
+Click a card to open its tutor.
 
 ### Introduction to Python
 
 ::::{grid} 1 2 2 3
 
 :::{card} ⚙️ Setting up Python
-Install Python or use Colab, and find your way around scripts and notebooks.
+:link: https://claude.ai/artifact/5Gef56HzuwhZtKpBB6A61G
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/5Gef56HzuwhZtKpBB6A61G) · {download}`Tutor file <python_setup/paste_into_any_chatbot.md>` · [Chapter](../introduction/1_Setup/0_Introduction.md)
+Install Python or use Colab, and find your way around scripts and notebooks.
 :::
 
 :::{card} 🔢 Data types and structures
-Variables, strings, booleans, lists and dictionaries.
+:link: https://claude.ai/artifact/DUyz5Um4i3nJMKtAE47Lr8
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/DUyz5Um4i3nJMKtAE47Lr8) · {download}`Tutor file <data_structures/paste_into_any_chatbot.md>` · [Chapter](../introduction/2_Data_structures/0_Introduction.md)
+Variables, strings, booleans, lists and dictionaries.
 :::
 
 :::{card} 🔁 Control flow
-Conditionals and loops on small psychology examples.
+:link: https://claude.ai/artifact/TzxnzXHtQQfYh4C2tNZJ6x
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/TzxnzXHtQQfYh4C2tNZJ6x) · {download}`Tutor file <control_flow/paste_into_any_chatbot.md>` · [Chapter](../introduction/3_Control_flow/0_Introduction.md)
+Conditionals and loops on small psychology examples.
 :::
 
 :::{card} 🧩 Functions and objects
-Methods, imports, functions and classes.
+:link: https://claude.ai/artifact/4bxPxcvWHKWQictiBasbVh
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/4bxPxcvWHKWQictiBasbVh) · {download}`Tutor file <objects/paste_into_any_chatbot.md>` · [Chapter](../introduction/4_Objects/0_Introduction.md)
+Methods, imports, functions and classes.
 :::
 
 :::{card} 📊 NumPy, pandas and matplotlib
-Arrays, DataFrames and plots.
+:link: https://claude.ai/artifact/RFYBFM3HmiMEN2Y1fcGnVw
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/RFYBFM3HmiMEN2Y1fcGnVw) · {download}`Tutor file <scientific_computing/paste_into_any_chatbot.md>` · [Chapter](../introduction/5_Scientific_Comp/0_Introduction.md)
+Arrays, DataFrames and plots.
 :::
 
 ::::
@@ -64,63 +71,95 @@ Arrays, DataFrames and plots.
 ::::{grid} 1 2 2 3
 
 :::{card} 📈 General linear model
-Multiple regression, correlations and partial correlation.
+:link: https://claude.ai/artifact/RMDH2u288JpF6GdoQ9GcRX
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/RMDH2u288JpF6GdoQ9GcRX) · {download}`Tutor file <glm/paste_into_any_chatbot.md>` · [Chapter](../statistics/1_GLM/0_Introduction.md)
+Multiple regression, correlations and partial correlation.
 :::
 
 :::{card} 🏷️ Categorical predictors
-Dummy, weighted effects and contrast coding.
+:link: https://claude.ai/artifact/2XJbbZ2qLCedrZNwvQiihF
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/2XJbbZ2qLCedrZNwvQiihF) · {download}`Tutor file <categorical_regression/paste_into_any_chatbot.md>` · [Chapter](../statistics/2_Categorical_Reg/0_Introduction.md)
+Dummy, weighted effects and contrast coding.
 :::
 
 :::{card} 🎯 Logistic regression
-Fit and evaluate a classifier for tumor diagnosis.
+:link: https://claude.ai/artifact/DrppiHh3tTNgthNoGRbAPp
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/DrppiHh3tTNgthNoGRbAPp) · {download}`Tutor file <logistic_regression/paste_into_any_chatbot.md>` · [Chapter](../statistics/3_Logistic_Reg/0_Introduction.md)
+Fit and evaluate a classifier for tumor diagnosis.
 :::
 
 :::{card} 🔀 Moderated regression
-Does social support moderate the effect of anxiety on self-esteem?
+:link: https://claude.ai/artifact/EN38cf2sy2Ke9CoyriLAy5
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/EN38cf2sy2Ke9CoyriLAy5) · {download}`Tutor file <moderated_regression/paste_into_any_chatbot.md>` · [Chapter](../statistics/4_Moderated_Reg/0_Introduction.md)
+Does social support moderate the effect of anxiety on self-esteem?
 :::
 
 :::{card} 🛤️ Path modelling
-Direct and indirect effects with semopy.
+:link: https://claude.ai/artifact/Mh7s5dvQYPXFBf6soF837D
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/Mh7s5dvQYPXFBf6soF837D) · {download}`Tutor file <path_modelling/paste_into_any_chatbot.md>` · [Chapter](../statistics/5_Path_Modelling/0_Introduction.md)
+Direct and indirect effects with semopy.
 :::
 
 :::{card} 🔍 Exploratory factor analysis
-Which factors lie behind six blood serum measures?
+:link: https://claude.ai/artifact/V9vkh63icuGdR2TX1QMV6U
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/V9vkh63icuGdR2TX1QMV6U) · {download}`Tutor file <efa/paste_into_any_chatbot.md>` · [Chapter](../statistics/6_EFA/0_Introduction.md)
+Which factors lie behind six blood serum measures?
 :::
 
 :::{card} 🧱 CFA and SEM
-Test a three-factor model of mental abilities, then add a structural part.
+:link: https://claude.ai/artifact/WiNiVPZrZXeCWFa8gcKycv
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/WiNiVPZrZXeCWFa8gcKycv) · {download}`Tutor file <cfa_sem/paste_into_any_chatbot.md>` · [Chapter](../statistics/7_CFA_SEM/0_Introduction.md)
+Test a three-factor model of mental abilities, then add a structural part.
 :::
 
 :::{card} 〰️ Polynomial regression
-Model how stress changes over 30 days of therapy.
+:link: https://claude.ai/artifact/LL8kv3FBmcamrcthKzTWHV
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/LL8kv3FBmcamrcthKzTWHV) · {download}`Tutor file <polynomial_regression/paste_into_any_chatbot.md>` · [Chapter](../statistics/8_Polynomial_Reg/0_Introduction.md)
+Model how stress changes over 30 days of therapy.
 :::
 
 :::{card} 🪢 Step functions and splines
-How does wage change with age?
+:link: https://claude.ai/artifact/A9BvKSTLkzrBy3Xw1hunbg
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/A9BvKSTLkzrBy3Xw1hunbg) · {download}`Tutor file <spline_regression/paste_into_any_chatbot.md>` · [Chapter](../statistics/9_Spline_Reg/0_Introduction.md)
+How does wage change with age?
 :::
 
 :::{card} 🌳 Multilevel models
-Random intercepts and slopes for repeated measurements.
+:link: https://claude.ai/artifact/BmgSLyi62GD7ssLERujt1C
+:footer: Open tutor →
 
-[Open in Claude](https://claude.ai/artifact/BmgSLyi62GD7ssLERujt1C) · {download}`Tutor file <multilevel_models/paste_into_any_chatbot.md>` · [Chapter](../statistics/10_Multilevel_Models/0_Introduction.md)
+Random intercepts and slopes for repeated measurements.
 :::
 
 ::::
+
+## Prefer another chatbot?
+
+:::{dropdown} Download the tutor files
+Each file holds the same instructions, steps and answer key as the tutor page. Paste the whole text as your first message in ChatGPT, Gemini, Claude, Copilot or another assistant, and start. If the chat gets long, start a new one, paste the file again and say which step you are on.
+
+- {download}`⚙️ Setting up Python <python_setup/paste_into_any_chatbot.md>`
+- {download}`🔢 Data types and structures <data_structures/paste_into_any_chatbot.md>`
+- {download}`🔁 Control flow <control_flow/paste_into_any_chatbot.md>`
+- {download}`🧩 Functions and objects <objects/paste_into_any_chatbot.md>`
+- {download}`📊 NumPy, pandas and matplotlib <scientific_computing/paste_into_any_chatbot.md>`
+- {download}`📈 General linear model <glm/paste_into_any_chatbot.md>`
+- {download}`🏷️ Categorical predictors <categorical_regression/paste_into_any_chatbot.md>`
+- {download}`🎯 Logistic regression <logistic_regression/paste_into_any_chatbot.md>`
+- {download}`🔀 Moderated regression <moderated_regression/paste_into_any_chatbot.md>`
+- {download}`🛤️ Path modelling <path_modelling/paste_into_any_chatbot.md>`
+- {download}`🔍 Exploratory factor analysis <efa/paste_into_any_chatbot.md>`
+- {download}`🧱 CFA and SEM <cfa_sem/paste_into_any_chatbot.md>`
+- {download}`〰️ Polynomial regression <polynomial_regression/paste_into_any_chatbot.md>`
+- {download}`🪢 Step functions and splines <spline_regression/paste_into_any_chatbot.md>`
+- {download}`🌳 Multilevel models <multilevel_models/paste_into_any_chatbot.md>`
+:::
