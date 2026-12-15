@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: NumPy, pandas and matplotlib",
+  "subtitle": "Arrays, DataFrames and plots with neuroscience and psychology examples: work through the chapter exercises one step at a time.",
+  "storage_key": "psy111-scientific-computing",
+  "artifact_url": "https://claude.ai/artifact/RFYBFM3HmiMEN2Y1fcGnVw",
+  "prompt": {
+    "topic": "Scientific computing with NumPy, pandas and matplotlib",
+    "chapter": "Scientific computing",
+    "notebook": "book/introduction/5_Scientific_Comp/4_Exercises.ipynb",
+    "tools": "numpy, pandas, matplotlib, seaborn",
+    "alternatives": "e.g., `np.arange(10)`, `np.reshape(a, (2, 5))` or `a.reshape(2, 5)`, `plt.plot` instead of `ax.plot`, `df.query(...)`, `df.loc[...]`, `np.argmax`/`np.unravel_index` instead of `np.where`, any named colors",
+    "terms": "\"array\", \"shape\", \"axis\", \"DataFrame\", \"boolean mask\", \"figure\", \"axes\"",
+    "focus_title": "Shapes and masks first.",
+    "focus": "Most errors here come from shapes and indexing. Ask the student to print `.shape` and to say which axis is which. For filters, ask what the boolean mask looks like before it is used. For plots, ask them to describe what the figure should show before coding it. Random numbers differ for every student: check the logic, not the exact values.",
+    "scope": "NumPy arrays, shapes, reshaping, random numbers, vectorized arithmetic, descriptive statistics, indexing, slicing, boolean masks, pandas DataFrames, reading CSV files, filtering, groupby, matplotlib figures, subplots, bar and line plots, imshow, seaborn",
+    "exam_question": "What does a boolean mask such as `df['Age'] < 30` contain, and how do you use it to select rows?",
+    "goal_label": "Goal of the session",
+    "goal": "Use NumPy, pandas and matplotlib, the three tools every later analysis in the course is built on."
+  }
+}

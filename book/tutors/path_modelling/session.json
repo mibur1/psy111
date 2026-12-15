@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: path modelling",
+  "subtitle": "Does age affect heart disease directly, or through cholesterol and blood pressure? Build and read a path model with semopy, one step at a time.",
+  "storage_key": "psy111-path-modelling",
+  "artifact_url": "https://claude.ai/artifact/Mh7s5dvQYPXFBf6soF837D",
+  "prompt": {
+    "topic": "Path modelling",
+    "chapter": "Path Modelling",
+    "notebook": "book/statistics/5_Path_Modelling/3_Exercises.ipynb",
+    "tools": "pandas, semopy, graphviz, ucimlrepo",
+    "alternatives": "e.g., the regressions written in a different order or on separate lines, `semopy.Model(desc)` with the description in a variable, `model.inspect()` without standardized estimates for the raw paths, `semplot` without a file path in some setups",
+    "terms": "\"path\", \"direct effect\", \"indirect effect\", \"mediator\", \"exogenous/endogenous variable\", \"standardized estimate\", \"fit index\"",
+    "focus_title": "From hypotheses to arrows.",
+    "focus": "Before any code, have the student turn each hypothesis into arrows (which variable points to which). Then link every row of the output back to an arrow. Push them to separate the size of a path (standardized estimate) from its p-value, and to say what the fit indices say about the model as a whole.",
+    "scope": "path models, semopy model syntax (~ and ~~), direct and indirect effects, mediation, standardized estimates, z-tests, model fit (chi², CFI, TLI, RMSEA), path diagrams",
+    "exam_question": "What has to be true in a path model for cholesterol to mediate the effect of age on heart disease, and what does the indirect effect consist of?",
+    "goal_label": "Research question",
+    "goal": "Does age affect heart disease (num) directly, or indirectly through cholesterol and resting blood pressure, alongside the direct effects of maximum heart rate and exercise-induced angina?"
+  }
+}

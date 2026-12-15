@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: data types and structures",
+  "subtitle": "Variables, types, strings, booleans, lists and dictionaries: work through the chapter exercises one step at a time.",
+  "storage_key": "psy111-data-structures",
+  "artifact_url": "https://claude.ai/artifact/DUyz5Um4i3nJMKtAE47Lr8",
+  "prompt": {
+    "topic": "Data types and structures",
+    "chapter": "Data types and structures",
+    "notebook": "book/introduction/2_Data_structures/4_Exercises.ipynb",
+    "tools": "plain Python, no packages yet",
+    "alternatives": "any code that gives the same result, e.g., `fruits.pop(1)` or `del fruits[1]` instead of `fruits.remove(\"banana\")`, slicing instead of `.reverse()`, `str.lower().count()` in one line",
+    "terms": "\"variable\", \"type\", \"method\", \"index\", \"mutable\"",
+    "focus_title": "Read the code, not just run it.",
+    "focus": "Ask the student to predict what a line prints before running it, and to say in words what each line does. When output surprises them, ask why Python behaved that way (e.g., counting is case-sensitive, a method changes the list in place and returns None).",
+    "scope": "variables, int/float/str/bool, type(), len(), string methods, lists, indexing and slicing, dictionaries, f-strings",
+    "exam_question": "What is the difference between a list and a dictionary, and how do you get an element out of each?",
+    "goal_label": "Goal of the session",
+    "goal": "Use Python's basic data types and collections (lists and dictionaries) confidently."
+  }
+}

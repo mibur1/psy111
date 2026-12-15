@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: step functions and splines",
+  "subtitle": "How does wage change with age? Fit step functions and splines with your own cut points on the Mid-Atlantic wage data, one step at a time.",
+  "storage_key": "psy111-spline-regression",
+  "artifact_url": "https://claude.ai/artifact/A9BvKSTLkzrBy3Xw1hunbg",
+  "prompt": {
+    "topic": "Step functions and regression splines",
+    "chapter": "Spline Regression",
+    "notebook": "book/statistics/9_Spline_Reg/3_Exercises.ipynb",
+    "tools": "numpy, patsy, statsmodels, matplotlib, seaborn, ISLP",
+    "alternatives": "e.g., `pd.cut` + dummy coding for the step function, `smf.ols('wage ~ bs(age, knots=(30, 50, 70), degree=2)', data=df)`, comparing models with BIC or adjusted R² as well as AIC, any reasonable cut points in the voluntary part",
+    "terms": "\"step function\", \"bin\", \"cut point (knot)\", \"basis function\", \"spline degree\", \"design matrix\", \"AIC\"",
+    "focus_title": "Connect coefficients to the picture.",
+    "focus": "Basis-spline coefficients are hard to read one by one; step-function coefficients are easy (differences between bins). Ask the student to link the step coefficients to mean wages per age bin, and for splines to judge the model by its plotted curve and by fit statistics rather than by single coefficients.",
+    "scope": "step functions, cut points, B-splines with patsy's bs(), spline degree, design matrices, predicting on a grid, plotting fitted curves, R², AIC/BIC, softcoding parameters",
+    "exam_question": "What does the coefficient of one bin mean in a step-function regression, and what does the degree of a regression spline change?",
+    "goal_label": "Research question",
+    "goal": "How does wage change with age in the Mid-Atlantic wage data, and which flexible model describes it best?"
+  }
+}

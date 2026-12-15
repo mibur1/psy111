@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: categorical predictors",
+  "subtitle": "Does age differ between types of chest pain? Dummy, weighted effects and contrast coding on the Cleveland heart disease data, one step at a time.",
+  "storage_key": "psy111-categorical-regression",
+  "artifact_url": "https://claude.ai/artifact/2XJbbZ2qLCedrZNwvQiihF",
+  "prompt": {
+    "topic": "Regression with categorical predictors",
+    "chapter": "Categorical Regression",
+    "notebook": "book/statistics/2_Categorical_Reg/4_Exercises.ipynb",
+    "tools": "pandas, statsmodels, patsy, seaborn, ucimlrepo",
+    "alternatives": "e.g., `C(cp, Treatment(1))` or `C(cp)` (level 1 is the default reference), building the design matrix with pandas instead of a list comprehension, `pd.get_dummies`, any sensible contrasts in the voluntary part",
+    "terms": "\"categorical variable\", \"reference category\", \"dummy variable\", \"contrast matrix\", \"design matrix\", \"effects coding\", \"grand mean\"",
+    "focus_title": "Say what each coefficient compares.",
+    "focus": "With categorical predictors every coefficient is a comparison. Always ask: compared with what? (the reference group, the unweighted mean of group means, or the sample mean). Push students to translate coefficients into group means and back, and to judge effects by size and R², not only by p-values.",
+    "scope": "categorical variables, dummy (treatment) coding, reference categories, weighted and unweighted effects coding, contrast matrices, design matrices, boxplots, R² and the F-test",
+    "exam_question": "In a regression of age on chest pain type with dummy coding and typical angina as reference, what does the coefficient for atypical angina mean, and how does its meaning change with weighted effects coding?",
+    "goal_label": "Research question",
+    "goal": "Does age differ between the four types of chest pain in patients with suspected heart disease?"
+  }
+}

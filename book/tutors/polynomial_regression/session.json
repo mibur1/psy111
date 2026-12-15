@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: polynomial regression",
+  "subtitle": "How does stress change over 30 days of therapy? Fit linear and polynomial models and read their residuals, one step at a time.",
+  "storage_key": "psy111-polynomial-regression",
+  "artifact_url": "https://claude.ai/artifact/LL8kv3FBmcamrcthKzTWHV",
+  "prompt": {
+    "topic": "Polynomial regression",
+    "chapter": "Polynomial Regression",
+    "notebook": "book/statistics/8_Polynomial_Reg/3_Exercises.ipynb",
+    "tools": "numpy, statsmodels, scikit-learn's PolynomialFeatures, matplotlib, seaborn",
+    "alternatives": "e.g., the statsmodels formula API (`smf.ols('stress ~ days + I(days**2) + I(days**3)', ...)`), `np.column_stack` or `np.vander` for the feature matrix, `sns.scatterplot` or `ax.scatter` for the plots",
+    "terms": "\"polynomial\", \"degree\", \"feature matrix\", \"residual\", \"overfitting\", \"multicollinearity\", \"centering\"",
+    "focus_title": "Let the residuals talk.",
+    "focus": "Ask the student to describe the residual plot before and after adding polynomial terms: is there a pattern left? Push them to judge a higher degree by what it adds (R², adjusted R², AIC/BIC, the residuals, and whether the shape makes sense) rather than by the highest R². Remind them the data are simulated, so we know the true shape.",
+    "scope": "linear and polynomial regression, PolynomialFeatures, design/feature matrices, statsmodels OLS, R² and adjusted R², AIC/BIC, residual plots, overfitting, centering predictors, multicollinearity and the condition number",
+    "exam_question": "Why can centering the predictor change the linear and quadratic coefficients of a cubic model but not the cubic coefficient or R²?",
+    "goal_label": "Research question",
+    "goal": "How does perceived stress change over the 30 days after the start of a (simulated) stress reduction therapy?"
+  }
+}

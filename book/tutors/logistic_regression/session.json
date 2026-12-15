@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: logistic regression",
+  "subtitle": "Can cell measurements tell malignant from benign tumors? Fit and evaluate a logistic regression classifier, one step at a time.",
+  "storage_key": "psy111-logistic-regression",
+  "artifact_url": "https://claude.ai/artifact/DrppiHh3tTNgthNoGRbAPp",
+  "prompt": {
+    "topic": "Logistic regression",
+    "chapter": "Logistic Regression",
+    "notebook": "book/statistics/3_Logistic_Reg/3_Exercises.ipynb",
+    "tools": "pandas, numpy, scikit-learn, matplotlib, ucimlrepo",
+    "alternatives": "e.g., `y.values.ravel()` or `y['Diagnosis']` instead of `np.ravel(y)`, `accuracy_score(y, y_pred)` instead of `model.score`, scaling the predictors with `StandardScaler` (then coefficients differ but accuracy is similar), `ConfusionMatrixDisplay.from_estimator`",
+    "terms": "\"classifier\", \"probability\", \"log-odds\", \"accuracy\", \"confusion matrix\", \"precision\", \"recall (sensitivity)\", \"specificity\"",
+    "focus_title": "What do the errors mean?",
+    "focus": "Push students beyond accuracy: ask which kind of error matters more here (a missed malignant tumor vs. a false alarm), and to read precision and recall for each class in words. Point out that evaluating on the same data the model was trained on is optimistic.",
+    "scope": "logistic regression, the logistic function, scikit-learn's LogisticRegression, convergence, accuracy, confusion matrices, precision, recall, F1, class imbalance, training vs. test data, plotting a confusion matrix",
+    "exam_question": "Why is accuracy alone not enough to evaluate a classifier for malignant tumors, and what does the recall of the malignant class tell you?",
+    "goal_label": "Research question",
+    "goal": "Can measurements of cell nuclei classify breast tumors as malignant or benign?"
+  }
+}

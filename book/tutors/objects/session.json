@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: functions and objects",
+  "subtitle": "Methods, imports, functions and classes: work through the chapter exercises one step at a time.",
+  "storage_key": "psy111-objects",
+  "artifact_url": "https://claude.ai/artifact/4bxPxcvWHKWQictiBasbVh",
+  "prompt": {
+    "topic": "Functions and objects",
+    "chapter": "Objects",
+    "notebook": "book/introduction/4_Objects/5_Exercises.ipynb",
+    "tools": "plain Python with the standard library modules math and random",
+    "alternatives": "any correct code, e.g., other list methods than `.sort()`/`.append()`, `math.pi * r * r`, a method that returns the value instead of storing it as an attribute, `2 ** 3` alongside `pow`",
+    "terms": "\"object\", \"method\", \"attribute\", \"module\", \"function\", \"return value\", \"class\", \"instance\", \"self\"",
+    "focus_title": "Name the parts.",
+    "focus": "When the student writes a function or class, ask them to name its parts: parameters, return value, attributes, methods, what `self` refers to. Make the difference between printing and returning a value explicit, and between defining a function and calling it.",
+    "scope": "dot notation, methods, dir(), modules and imports, aliases, defining and calling functions, return values, classes, __init__, self, attributes, inheritance, list comprehensions",
+    "exam_question": "What is the difference between a function and a method, and what does `self` refer to inside a class?",
+    "goal_label": "Goal of the session",
+    "goal": "Understand that everything in Python is an object, and write your own functions and classes."
+  }
+}

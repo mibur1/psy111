@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: the general linear model",
+  "subtitle": "Multiple regression, correlations and partial correlation on the diabetes data: work through the chapter exercises one step at a time.",
+  "storage_key": "psy111-glm",
+  "artifact_url": "https://claude.ai/artifact/RMDH2u288JpF6GdoQ9GcRX",
+  "prompt": {
+    "topic": "The general linear model",
+    "chapter": "General Linear Model",
+    "notebook": "book/statistics/1_GLM/4_Exercises.ipynb",
+    "tools": "pandas, statsmodels, seaborn, pingouin, scikit-learn",
+    "alternatives": "e.g., `diabetes_df = diabetes_df.rename(...)` instead of `inplace=True`, `results.rsquared` instead of reading the summary, `df['bmi'].corr(df['diabetes'])` or `pg.corr`, any second set of predictors in Exercise 1",
+    "terms": "\"predictor\", \"outcome\", \"coefficient\", \"R²\", \"adjusted R²\", \"partial correlation\", \"confounder\"",
+    "focus_title": "Interpretation over mechanics.",
+    "focus": "Students often stop at \"p < .05\". Push them to say what a number means in words: what a coefficient means for diabetes progression (mind that the predictors in this dataset are standardized and scaled, so raw coefficients look huge), what R² says about the model, and what changes when age is held constant.",
+    "scope": "multiple linear regression, statsmodels formulas, reading a regression summary, R² and adjusted R², correlation matrices, heatmaps, partial correlation, confounding",
+    "exam_question": "What does a partial correlation between BMI and diabetes progression controlling for age tell you that the ordinary correlation does not?",
+    "goal_label": "Goal of the session",
+    "goal": "Fit and compare multiple regression models, and use (partial) correlations to describe relationships between variables."
+  }
+}

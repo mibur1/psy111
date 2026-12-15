@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: multilevel models",
+  "subtitle": "How do boys grow? Fit null, random intercept and random slope models to repeated height measurements, one step at a time.",
+  "storage_key": "psy111-multilevel-models",
+  "artifact_url": "https://claude.ai/artifact/BmgSLyi62GD7ssLERujt1C",
+  "prompt": {
+    "topic": "Multilevel models",
+    "chapter": "Multilevel Models",
+    "notebook": "book/statistics/10_Multilevel_Models/2_Exercises.ipynb",
+    "tools": "pandas, statsmodels (mixedlm), seaborn, matplotlib",
+    "alternatives": "e.g., `smf.mixedlm(..., groups=\"Subject\")` with the column name, the default optimizer instead of `method=\"bfgs\"` (estimates may differ slightly), `sns.lmplot` or `sns.regplot` per subject, computing the ICC by hand from the printed Group Var and Scale",
+    "terms": "\"level\", \"nesting\", \"fixed effect\", \"random effect\", \"random intercept\", \"random slope\", \"ICC\", \"residual variance (Scale)\"",
+    "focus_title": "Fixed vs. random.",
+    "focus": "Keep asking which numbers describe the average boy (fixed effects) and which describe how boys differ from each other (random-effect variances), and what the residual variance (Scale) is left to explain. Ask the student to connect each model to the per-subject plot.",
+    "scope": "repeated measures and nested data, statsmodels mixedlm, null models, the ICC, random intercepts, random slopes, intercept–slope covariance and correlation, REML, convergence warnings, comparing models",
+    "exam_question": "What does an ICC of .74 mean, and why does it tell you that an ordinary regression would be inappropriate for these data?",
+    "goal_label": "Research question",
+    "goal": "How does height change with age in 26 boys measured nine times each, and how much do boys differ in their height and growth?"
+  }
+}

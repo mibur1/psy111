@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: control flow",
+  "subtitle": "Conditionals and loops on small psychology and neuroscience examples: work through the chapter exercises one step at a time.",
+  "storage_key": "psy111-control-flow",
+  "artifact_url": "https://claude.ai/artifact/TzxnzXHtQQfYh4C2tNZJ6x",
+  "prompt": {
+    "topic": "Control flow",
+    "chapter": "Control flow",
+    "notebook": "book/introduction/3_Control_flow/3_Exercises.ipynb",
+    "tools": "plain Python, no packages yet",
+    "alternatives": "any correct loop or condition, e.g., `sum(numbers)` after the loop version, a `while` loop, `zip(responses, responses[1:], responses[2:])`, `for color, word in pairs`, list comprehensions",
+    "terms": "\"condition\", \"loop\", \"iteration\", \"counter\", \"index\"",
+    "focus_title": "Trace the code.",
+    "focus": "Ask the student to trace a loop by hand for the first two or three iterations (what is the variable, what is the counter) before running it. When a result is off by one or a few, tracing finds the bug. Encourage them to write the loop version first, even if a built-in like `sum()` would be shorter.",
+    "scope": "if/elif/else, comparison and logical operators, for and while loops, range, enumerate, break, the modulo operator, counters and accumulators, tuple unpacking",
+    "exam_question": "What is the difference between a chain of separate `if` statements and an `if/elif/else` chain?",
+    "goal_label": "Goal of the session",
+    "goal": "Write conditionals and loops to count, sum and check data, the building blocks of every analysis."
+  }
+}

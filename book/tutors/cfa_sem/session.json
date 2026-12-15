@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: CFA and SEM",
+  "subtitle": "Test a three-factor model of mental abilities on the Holzinger and Swineford data, then add a structural part, one step at a time.",
+  "storage_key": "psy111-cfa-sem",
+  "artifact_url": "https://claude.ai/artifact/WiNiVPZrZXeCWFa8gcKycv",
+  "prompt": {
+    "topic": "Confirmatory factor analysis and structural equation modelling",
+    "chapter": "CFA & SEM",
+    "notebook": "book/statistics/7_CFA_SEM/4_Exercises.ipynb",
+    "tools": "semopy, pandas, graphviz",
+    "alternatives": "e.g., another order of lines in the model description, other directions of the structural paths if the student justifies them, `semopy.semplot` without `plot_covs`, reading fit from `calc_stats(model).T`",
+    "terms": "\"latent variable\", \"indicator\", \"loading\", \"marker variable\", \"measurement model\", \"structural model\", \"fit index\", \"equivalent models\", \"Heywood case\"",
+    "focus_title": "Model first, then numbers.",
+    "focus": "Have the student say in words, or sketch, what the model claims before fitting it (which items measure which factor, which factors are related). Link every output line back to the model. When comparing models, check whether they are nested or equivalent before comparing fit, and remind them that semopy's AIC/BIC are on an unusual scale.",
+    "scope": "CFA, latent variables, the =~ ~ and ~~ operators in semopy, marker variables and scaling, standardized loadings, factor covariances, SEM structural paths, higher-order factors, model fit (chi², CFI, TLI, RMSEA), nested and equivalent models, path diagrams",
+    "exam_question": "In a CFA, what does fixing the first loading of each factor to 1 do, and why can't you also fix that factor's variance to 1?",
+    "goal_label": "Goal of the session",
+    "goal": "Test whether three correlated (or uncorrelated) latent abilities, visual, textual and speed, explain the Holzinger and Swineford test scores."
+  }
+}

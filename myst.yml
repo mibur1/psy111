@@ -21,6 +21,8 @@ project:
     - example_script.py
     - book/misc/templates.md
     - README.md
+    - book/tutors/README.md
+    - book/tutors/*/*.md
     - CHANGELOG.md
 
   # Hover definitions for recurring acronyms
@@ -140,6 +142,7 @@ project:
     - title: Additional Materials
       children:
         - file: book/misc/reading.md
+        - file: book/tutors/tutors.md
         - file: book/solutions/solutions.md
           children:
             - file: book/solutions/2_Data.ipynb

@@ -1,0 +1,622 @@
+{
+ "ConfusionMatrixDisplay": {
+  "name": "ConfusionMatrixDisplay",
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html",
+  "what": "plot a confusion matrix"
+ },
+ "FacetGrid.set_axis_labels": {
+  "name": "FacetGrid.set_axis_labels()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.FacetGrid.set_axis_labels.html",
+  "what": "axis labels on an lmplot"
+ },
+ "Factor": {
+  "name": "Factor()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.multivariate.factor.Factor.html",
+  "what": "factor analysis: Factor(df, n_factor=..., method=...).fit()"
+ },
+ "Factor.rotate": {
+  "name": "FactorResults.rotate()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.multivariate.factor.FactorResults.rotate.html",
+  "what": "rotate loadings, e.g. 'varimax'; changes the result in place"
+ },
+ "ISLP": {
+  "name": "ISLP (load_data)",
+  "url": "https://pypi.org/project/ISLP/",
+  "what": "datasets of the ISLR book: load_data('Wage')"
+ },
+ "LogisticRegression": {
+  "name": "LogisticRegression",
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html",
+  "what": "LogisticRegression().fit(X, y), .predict(), .score()"
+ },
+ "PolynomialFeatures": {
+  "name": "PolynomialFeatures",
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PolynomialFeatures.html",
+  "what": "x, x², ... columns; needs a 2-D input (reshape(-1, 1))"
+ },
+ "anova_lm": {
+  "name": "anova_lm()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.anova.anova_lm.html",
+  "what": "compare nested models: anova_lm(fit1, fit2)"
+ },
+ "ax.axhline": {
+  "name": "Axes.axhline()",
+  "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axhline.html",
+  "what": "horizontal reference line"
+ },
+ "ax.bar": {
+  "name": "Axes.bar()",
+  "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.bar.html",
+  "what": "bar plot: positions/labels and heights; color="
+ },
+ "ax.imshow": {
+  "name": "Axes.imshow()",
+  "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.imshow.html",
+  "what": "show a 2-D array as an image; cmap="
+ },
+ "ax.plot": {
+  "name": "Axes.plot()",
+  "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html",
+  "what": "line plot on one axes; color=, label="
+ },
+ "ax.set": {
+  "name": "Axes.set()",
+  "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set.html",
+  "what": "set title=, xlabel=, ylabel= in one call"
+ },
+ "break": {
+  "name": "break and continue",
+  "url": "https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements",
+  "what": "leave a loop early or skip to the next item"
+ },
+ "categorical": {
+  "name": "Categorical data in pandas",
+  "url": "https://pandas.pydata.org/docs/user_guide/categorical.html",
+  "what": "category dtype and its levels (.cat.categories)"
+ },
+ "classes": {
+  "name": "Classes",
+  "url": "https://docs.python.org/3/tutorial/classes.html",
+  "what": "class, __init__, self, methods"
+ },
+ "classification_report": {
+  "name": "classification_report()",
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html",
+  "what": "precision, recall and F1 per class"
+ },
+ "colab": {
+  "name": "Google Colab FAQ",
+  "url": "https://research.google.com/colaboratory/faq.html",
+  "what": "what Colab is and how it runs notebooks"
+ },
+ "colors": {
+  "name": "Specifying colors",
+  "url": "https://matplotlib.org/stable/users/explain/colors/colors.html",
+  "what": "named colours, hex codes and the color= keyword"
+ },
+ "comparisons": {
+  "name": "Comparisons and booleans",
+  "url": "https://docs.python.org/3/library/stdtypes.html#comparisons",
+  "what": "==, !=, <, >, and what True/False are"
+ },
+ "conda.envs": {
+  "name": "Managing conda environments",
+  "url": "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html",
+  "what": "create, activate, list and remove environments"
+ },
+ "confusion_matrix": {
+  "name": "confusion_matrix()",
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html",
+  "what": "rows = true class, columns = predicted"
+ },
+ "contrasts": {
+  "name": "Contrast coding",
+  "url": "https://www.statsmodels.org/stable/contrasts.html",
+  "what": "dummy (treatment) and other codings of categories"
+ },
+ "def": {
+  "name": "Defining functions",
+  "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+  "what": "def, parameters and return"
+ },
+ "df.astype": {
+  "name": "DataFrame.astype()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html",
+  "what": "change a column's type, e.g. to 'category'"
+ },
+ "df.copy": {
+  "name": "DataFrame.copy()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html",
+  "what": "an independent copy"
+ },
+ "df.corr": {
+  "name": "DataFrame.corr()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html",
+  "what": "correlation matrix of all numeric columns"
+ },
+ "df.describe": {
+  "name": "DataFrame.describe()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html",
+  "what": "summary statistics per column"
+ },
+ "df.drop": {
+  "name": "DataFrame.drop()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html",
+  "what": "remove columns (columns=) or rows"
+ },
+ "df.groupby": {
+  "name": "DataFrame.groupby()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html",
+  "what": "split rows by a column and summarise each group"
+ },
+ "df.indexing": {
+  "name": "Selecting rows and columns",
+  "url": "https://pandas.pydata.org/docs/user_guide/indexing.html",
+  "what": "df['col'], df.loc[...], boolean filters"
+ },
+ "df.isna": {
+  "name": "DataFrame.isna()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html",
+  "what": "True where values are missing; add .sum() to count"
+ },
+ "df.mean": {
+  "name": "DataFrame.mean()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html",
+  "what": "column means"
+ },
+ "df.rename": {
+  "name": "DataFrame.rename()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html",
+  "what": "rename columns with columns={old: new}; returns a copy"
+ },
+ "dict.items": {
+  "name": "dict.items()",
+  "url": "https://docs.python.org/3/library/stdtypes.html#dict.items",
+  "what": "loop over keys and values together"
+ },
+ "dicts": {
+  "name": "Dictionaries",
+  "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+  "what": "key: value pairs, d[key], .items()"
+ },
+ "dir": {
+  "name": "dir()",
+  "url": "https://docs.python.org/3/library/functions.html#dir",
+  "what": "list the attributes and methods of an object"
+ },
+ "fetch_adhd": {
+  "name": "nilearn fetch_adhd()",
+  "url": "https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_adhd.html",
+  "what": "download example fMRI data; file paths in .func"
+ },
+ "for": {
+  "name": "for loops",
+  "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements",
+  "what": "repeat code for each item of a sequence"
+ },
+ "formulas": {
+  "name": "Formulas in statsmodels",
+  "url": "https://www.statsmodels.org/stable/example_formulas.html",
+  "what": "formula syntax: +, *, :, C() for categories"
+ },
+ "fstrings": {
+  "name": "f-strings",
+  "url": "https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals",
+  "what": "put values into text: f\"{x:.2f}\""
+ },
+ "get_fdata": {
+  "name": "get_fdata()",
+  "url": "https://nipy.org/nibabel/reference/nibabel.dataobj_images.html#nibabel.dataobj_images.DataobjImage.get_fdata",
+  "what": "the image as a NumPy array"
+ },
+ "get_rdataset": {
+  "name": "sm.datasets.get_rdataset()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.datasets.get_rdataset.html",
+  "what": "load an R dataset; the table is in .data"
+ },
+ "if": {
+  "name": "if / elif / else",
+  "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements",
+  "what": "run code only when a condition is true"
+ },
+ "import": {
+  "name": "Modules and import",
+  "url": "https://docs.python.org/3/tutorial/modules.html",
+  "what": "import x, from x import y, import x as z"
+ },
+ "inheritance": {
+  "name": "Inheritance",
+  "url": "https://docs.python.org/3/tutorial/classes.html#inheritance",
+  "what": "a subclass that extends a parent class"
+ },
+ "isinstance": {
+  "name": "isinstance()",
+  "url": "https://docs.python.org/3/library/functions.html#isinstance",
+  "what": "check whether an object is of a given class"
+ },
+ "len": {
+  "name": "len()",
+  "url": "https://docs.python.org/3/library/functions.html#len",
+  "what": "number of items in a list, string or dict"
+ },
+ "list.methods": {
+  "name": "List methods",
+  "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
+  "what": "append, extend, remove, sort, reverse, ..."
+ },
+ "listcomp": {
+  "name": "List comprehensions",
+  "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions",
+  "what": "build a list in one line: [x for x in xs if ...]"
+ },
+ "lists": {
+  "name": "Lists",
+  "url": "https://docs.python.org/3/tutorial/introduction.html#lists",
+  "what": "create, index, slice and combine lists"
+ },
+ "load_diabetes": {
+  "name": "load_diabetes()",
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html",
+  "what": "the diabetes data; as_frame=True gives a DataFrame in .frame"
+ },
+ "markdown": {
+  "name": "Markdown in Jupyter",
+  "url": "https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Working%20With%20Markdown%20Cells.html",
+  "what": "headings, lists and formatting in text cells"
+ },
+ "math": {
+  "name": "math module",
+  "url": "https://docs.python.org/3/library/math.html",
+  "what": "math.log, math.sqrt, math.pi, ..."
+ },
+ "max": {
+  "name": "max()",
+  "url": "https://docs.python.org/3/library/functions.html#max",
+  "what": "largest item; key= picks what to compare"
+ },
+ "nib.load": {
+  "name": "nib.load()",
+  "url": "https://nipy.org/nibabel/reference/nibabel.loadsave.html#nibabel.loadsave.load",
+  "what": "open a NIfTI image file"
+ },
+ "np.allclose": {
+  "name": "np.allclose()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.allclose.html",
+  "what": "check two arrays are equal up to rounding"
+ },
+ "np.arange": {
+  "name": "np.arange()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.arange.html",
+  "what": "evenly spaced integers; stop is excluded"
+ },
+ "np.asarray": {
+  "name": "np.asarray()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.asarray.html",
+  "what": "convert a list to an array"
+ },
+ "np.column_stack": {
+  "name": "np.column_stack()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.column_stack.html",
+  "what": "put 1-D arrays side by side as columns"
+ },
+ "np.indexing": {
+  "name": "NumPy indexing and slicing",
+  "url": "https://numpy.org/doc/stable/user/basics.indexing.html",
+  "what": "arr[row, col], slices and boolean masks"
+ },
+ "np.linalg.eigvalsh": {
+  "name": "np.linalg.eigvalsh()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigvalsh.html",
+  "what": "eigenvalues of a symmetric matrix, ascending"
+ },
+ "np.linspace": {
+  "name": "np.linspace()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.linspace.html",
+  "what": "n evenly spaced values; stop is included"
+ },
+ "np.mean": {
+  "name": "np.mean()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.mean.html",
+  "what": "mean; axis= picks rows or columns"
+ },
+ "np.median": {
+  "name": "np.median()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.median.html",
+  "what": "median"
+ },
+ "np.random.normal": {
+  "name": "np.random.normal()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.random.normal.html",
+  "what": "Gaussian noise: loc = mean, scale = SD"
+ },
+ "np.random.randint": {
+  "name": "np.random.randint()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.random.randint.html",
+  "what": "random integers; high is excluded; size= sets the shape"
+ },
+ "np.ravel": {
+  "name": "np.ravel()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.ravel.html",
+  "what": "flatten to 1-D"
+ },
+ "np.real_if_close": {
+  "name": "np.real_if_close()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.real_if_close.html",
+  "what": "drop tiny imaginary parts"
+ },
+ "np.reshape": {
+  "name": "np.reshape() / .reshape()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.reshape.html",
+  "what": "change the shape; -1 lets NumPy work out one size"
+ },
+ "np.sin": {
+  "name": "np.sin()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.sin.html",
+  "what": "sine, element by element"
+ },
+ "np.sum": {
+  "name": "np.sum() / .sum()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.sum.html",
+  "what": "sum; axis=0 per column, axis=1 per row"
+ },
+ "np.where": {
+  "name": "np.where()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.where.html",
+  "what": "positions where a condition is true"
+ },
+ "np.zeros": {
+  "name": "np.zeros()",
+  "url": "https://numpy.org/doc/stable/reference/generated/numpy.zeros.html",
+  "what": "array of zeros with a given shape (a tuple)"
+ },
+ "numbers": {
+  "name": "Numbers in Python",
+  "url": "https://docs.python.org/3/tutorial/introduction.html#numbers",
+  "what": "arithmetic operators and int vs float"
+ },
+ "patsy.Treatment": {
+  "name": "Treatment()",
+  "url": "https://patsy.readthedocs.io/en/latest/API-reference.html#patsy.Treatment",
+  "what": "dummy coding; reference= picks the baseline"
+ },
+ "patsy.bs": {
+  "name": "bs() splines",
+  "url": "https://patsy.readthedocs.io/en/latest/API-reference.html#patsy.bs",
+  "what": "B-spline basis: df=, degree=, knots="
+ },
+ "patsy.categorical": {
+  "name": "Coding categorical data",
+  "url": "https://patsy.readthedocs.io/en/latest/categorical-coding.html",
+  "what": "C(x, Treatment(reference=...)) in formulas"
+ },
+ "patsy.dmatrix": {
+  "name": "patsy.dmatrix()",
+  "url": "https://patsy.readthedocs.io/en/latest/API-reference.html#patsy.dmatrix",
+  "what": "build a design matrix from a formula"
+ },
+ "pd.DataFrame": {
+  "name": "pd.DataFrame()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html",
+  "what": "make a table, e.g. from a dict of lists"
+ },
+ "pd.Series": {
+  "name": "pd.Series()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.html",
+  "what": "one labelled column"
+ },
+ "pd.concat": {
+  "name": "pd.concat()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.concat.html",
+  "what": "join tables; axis=1 puts them side by side"
+ },
+ "pd.date_range": {
+  "name": "pd.date_range()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.date_range.html",
+  "what": "a sequence of dates"
+ },
+ "pd.read_csv": {
+  "name": "pd.read_csv()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html",
+  "what": "load a CSV file; sep=, index_col=, na_values="
+ },
+ "pg.partial_corr": {
+  "name": "pg.partial_corr()",
+  "url": "https://pingouin-stats.org/build/html/generated/pingouin.partial_corr.html",
+  "what": "partial correlation: data=, x=, y=, covar="
+ },
+ "plt.colorbar": {
+  "name": "plt.colorbar()",
+  "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.colorbar.html",
+  "what": "colour scale next to an image"
+ },
+ "plt.subplots": {
+  "name": "plt.subplots()",
+  "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html",
+  "what": "figure with a grid of axes: nrows, ncols, figsize"
+ },
+ "print": {
+  "name": "print()",
+  "url": "https://docs.python.org/3/library/functions.html#print",
+  "what": "show values; separate several with commas"
+ },
+ "random.randint": {
+  "name": "random.randint()",
+  "url": "https://docs.python.org/3/library/random.html#random.randint",
+  "what": "random whole number; both ends included"
+ },
+ "range": {
+  "name": "range()",
+  "url": "https://docs.python.org/3/library/functions.html#func-range",
+  "what": "sequence of whole numbers for a for loop; the stop value is excluded"
+ },
+ "results.predict": {
+  "name": "RegressionResults.predict()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.predict.html",
+  "what": "predicted values; pass new X built the same way"
+ },
+ "results.summary": {
+  "name": "RegressionResults.summary()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.summary.html",
+  "what": "the regression table; print() it"
+ },
+ "s.cumsum": {
+  "name": "cumsum()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.cumsum.html",
+  "what": "running total; works after groupby too"
+ },
+ "s.sort_index": {
+  "name": "Series.sort_index()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.sort_index.html",
+  "what": "sort by the labels"
+ },
+ "s.unique": {
+  "name": "Series.unique() / nunique()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.unique.html",
+  "what": "distinct values (nunique counts them)"
+ },
+ "s.value_counts": {
+  "name": "Series.value_counts()",
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html",
+  "what": "how often each value occurs"
+ },
+ "semopy.indices": {
+  "name": "semopy fit indices",
+  "url": "https://semopy.com/indices.html",
+  "what": "calc_stats(): CFI, RMSEA, chi² ..."
+ },
+ "semopy.syntax": {
+  "name": "semopy model syntax",
+  "url": "https://semopy.com/syntax.html",
+  "what": "=~ latent factor, ~ regression, ~~ covariance"
+ },
+ "semopy.tutorial": {
+  "name": "semopy tutorial",
+  "url": "https://semopy.com/tutorial.html",
+  "what": "Model(desc), .fit(data), .inspect()"
+ },
+ "semopy.visual": {
+  "name": "semopy visualization",
+  "url": "https://semopy.com/visual.html",
+  "what": "semplot(model, 'file.png') draws the path diagram"
+ },
+ "sm.OLS": {
+  "name": "sm.OLS()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.html",
+  "what": "regression from arrays: sm.OLS(y, X); add the constant yourself"
+ },
+ "sm.add_constant": {
+  "name": "sm.add_constant()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.tools.tools.add_constant.html",
+  "what": "add the intercept column to X"
+ },
+ "smf.mixedlm": {
+  "name": "smf.mixedlm()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.formula.api.mixedlm.html",
+  "what": "multilevel model: groups= the cluster, re_formula= random slopes"
+ },
+ "smf.ols": {
+  "name": "smf.ols()",
+  "url": "https://www.statsmodels.org/stable/generated/statsmodels.formula.api.ols.html",
+  "what": "regression from a formula: 'y ~ x1 + x2', data=df; then .fit()"
+ },
+ "sns.barplot": {
+  "name": "sns.barplot()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.barplot.html",
+  "what": "bar plot of means; errorbar='sd' for SD bars"
+ },
+ "sns.boxplot": {
+  "name": "sns.boxplot()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.boxplot.html",
+  "what": "box plot: x=, y=, data="
+ },
+ "sns.heatmap": {
+  "name": "sns.heatmap()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.heatmap.html",
+  "what": "colour a matrix; annot=True, cmap=, vmin=/vmax="
+ },
+ "sns.lineplot": {
+  "name": "sns.lineplot()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.lineplot.html",
+  "what": "line plot: x=, y="
+ },
+ "sns.lmplot": {
+  "name": "sns.lmplot()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.lmplot.html",
+  "what": "scatter + regression lines; hue= splits by group"
+ },
+ "sns.load_dataset": {
+  "name": "sns.load_dataset()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.load_dataset.html",
+  "what": "example datasets such as 'penguins'"
+ },
+ "sns.scatterplot": {
+  "name": "sns.scatterplot()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.scatterplot.html",
+  "what": "scatter plot: x=, y=, data="
+ },
+ "sns.stripplot": {
+  "name": "sns.stripplot()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.stripplot.html",
+  "what": "one dot per observation; hue= colours them"
+ },
+ "sns.violinplot": {
+  "name": "sns.violinplot()",
+  "url": "https://seaborn.pydata.org/generated/seaborn.violinplot.html",
+  "what": "violin plot: x=, y=, data="
+ },
+ "str.methods": {
+  "name": "String methods",
+  "url": "https://docs.python.org/3/library/stdtypes.html#string-methods",
+  "what": "e.g. .lower(), .count(), .replace()"
+ },
+ "strings": {
+  "name": "Strings: indexing and slicing",
+  "url": "https://docs.python.org/3/tutorial/introduction.html#text",
+  "what": "quotes, indexing, slicing, len()"
+ },
+ "sum": {
+  "name": "sum()",
+  "url": "https://docs.python.org/3/library/functions.html#sum",
+  "what": "add up the items of a list"
+ },
+ "super": {
+  "name": "super()",
+  "url": "https://docs.python.org/3/library/functions.html#super",
+  "what": "call the parent class's method from a subclass"
+ },
+ "tuples": {
+  "name": "Tuples and unpacking",
+  "url": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences",
+  "what": "a, b = b, a and fixed sequences"
+ },
+ "type": {
+  "name": "type()",
+  "url": "https://docs.python.org/3/library/functions.html#type",
+  "what": "which kind of object a value is"
+ },
+ "ucimlrepo": {
+  "name": "ucimlrepo (fetch_ucirepo)",
+  "url": "https://pypi.org/project/ucimlrepo/",
+  "what": "download UCI datasets: fetch_ucirepo(id=...).data.features / .targets"
+ },
+ "vscode.extensions": {
+  "name": "VS Code extensions",
+  "url": "https://code.visualstudio.com/docs/configure/extensions/extensions",
+  "what": "find and install extensions"
+ },
+ "vscode.jupyter": {
+  "name": "Jupyter notebooks in VS Code",
+  "url": "https://code.visualstudio.com/docs/datascience/jupyter-notebooks",
+  "what": "create notebooks, cells and pick a kernel"
+ },
+ "vscode.python": {
+  "name": "Python in VS Code",
+  "url": "https://code.visualstudio.com/docs/python/python-tutorial",
+  "what": "run a .py file and pick the interpreter"
+ },
+ "zip": {
+  "name": "zip()",
+  "url": "https://docs.python.org/3/library/functions.html#zip",
+  "what": "loop over two or more lists in parallel"
+ }
+}

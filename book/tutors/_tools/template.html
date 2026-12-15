@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, calm and exact
+   IDEA a lab worksheet: numbered steps on the left, a tutor beside you on the right
+   PICTURE the working tutor itself: step rail plus live conversation
+   COLOUR white ground, ink, cobalt title strip and accent, pale cobalt zones; deep night theme
+   TYPE Space Grotesk 600 titles + Inter text, mono for code
+   LAYOUT laptop: rail 320px + chat; phone: step picker on top, chat below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#11131a,#e8ebf5);--mute:light-dark(#5a6072,#9aa2b8);--cob:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9def0,#262d45);--you:light-dark(#1240e0,#2a4bd0);--ok:light-dark(#0b7a4b,#4fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+header{background:#1240e0;color:#fff;padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+header h1{font:600 clamp(22px,3vw,30px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+header p{margin:0;opacity:.9;font-size:15px}
+main{flex:1;display:grid;grid-template-columns:320px minmax(0,1fr);min-height:0}
+aside{background:var(--zone);border-right:1px solid var(--line);overflow-y:auto;padding:16px}
+aside h2{font:600 15px "Space Grotesk",sans-serif;margin:4px 4px 10px;color:var(--mute)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.st{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border-radius:8px;border:1px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.st:hover{background:var(--bg)}
+.st:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.st[aria-current=step]{background:var(--bg);border-color:var(--cob)}
+.n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px "Space Grotesk",sans-serif;border:1.5px solid var(--cob);color:var(--cob)}
+.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.st b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.st small{color:var(--mute);font-size:13px}
+.side-foot{margin-top:16px;padding:12px 4px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.side-foot button{margin-top:8px}
+section.chat{display:flex;flex-direction:column;min-height:0}
+.task{padding:16px max(3vw,16px);border-bottom:1px solid var(--line)}
+.task h2{font:600 clamp(20px,2.4vw,26px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.task p{margin:0;max-width:70ch}
+.task .read{margin-top:6px;font-size:14px;color:var(--mute)}.task .read a{color:var(--cob)}
+.task .docs{margin-top:4px;font-size:14px;color:var(--mute)}.task .docs a{color:var(--cob)}.task .docs a.fn{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.task .ex{color:var(--mute);font-size:13px;margin-bottom:4px}
+#log{flex:1;overflow-y:auto;padding:16px max(3vw,16px);display:flex;flex-direction:column;gap:12px}
+.m{max-width:min(720px,92%);padding:10px 14px;border-radius:12px;overflow-wrap:anywhere}
+.m.t{background:var(--zone);border:1px solid var(--line);align-self:flex-start}
+.m.u{background:var(--you);color:#fff;align-self:flex-end;white-space:pre-wrap}
+.m p{margin:0 0 8px}.m p:last-child{margin:0}
+.m ul{margin:4px 0 8px;padding-left:20px}
+.m pre{background:light-dark(#11131a,#05070d);color:#e8ebf5;padding:10px;border-radius:8px;overflow-x:auto;font:13px/1.5 "JetBrains Mono",monospace;margin:6px 0}
+.m code{font:14px "JetBrains Mono",monospace}
+.m pre code{font-size:13px}
+.m.err{background:none;border:1px dashed var(--line);color:var(--mute);font-size:14px}
+.bar{border-top:1px solid var(--line);padding:12px max(3vw,16px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;background:var(--bg)}
+textarea{width:100%;min-height:48px;max-height:40vh;resize:vertical;font:16px/1.4 Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button.b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--cob);background:var(--cob);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+button.b.o{background:none;color:var(--cob)}
+button.b:disabled{opacity:.5;cursor:default}
+.quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.qk{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}.qk:hover{border-color:var(--cob)}.qk:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.hint{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
+#diag{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+#offx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--mute)}
+#off{position:relative;padding-right:36px!important;display:none;margin:0 max(3vw,16px) 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--zone);font-size:14px}
+#ptr{display:none;background:#ffd84d;color:#11131a;font:600 15px/1.3 Inter,system-ui,sans-serif;padding:8px 16px;align-items:center;gap:10px}
+#ptr .up{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#11131a;color:#ffd84d;font-size:18px}
+body.need #ptr{display:flex}body.need #log,body.need #f,body.need #copy,body.need #wipe{display:none}
+body.need #off{display:block!important;flex:1;overflow-y:auto;margin:0;border:0;border-radius:0;background:var(--bg);padding:24px max(3vw,16px)!important;font-size:16px}
+#off h3{font:600 clamp(22px,2.6vw,28px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+#off .why{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start;max-width:860px}
+.how ol{display:grid;gap:14px;counter-reset:k}.how li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;font-size:17px}
+.how li::before{counter-increment:k;content:counter(k);width:34px;height:34px;border-radius:50%;background:var(--cob);color:var(--bg);display:grid;place-items:center;font:600 16px "Space Grotesk",sans-serif}
+.kbd{display:inline-block;padding:0 8px;border:1.5px solid var(--ink);border-radius:6px;font-weight:700;letter-spacing:1px}
+.mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;background:var(--zone)}
+.mock .top{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600}
+.mock .top span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock .dots{flex:none;padding:0 7px;border-radius:6px;outline:2.5px solid #ffb300;background:#ffd84d;color:#11131a;font-weight:700}
+.mock .menu{margin:6px 10px 12px 40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px;display:grid;gap:4px}
+.mock .menu i{height:10px;width:60%;border-radius:4px;background:var(--line);margin:6px 8px}
+.mock .menu b{padding:6px 8px;border-radius:6px;background:#ffd84d;color:#11131a}
+#copy2{border:0;background:none;padding:0;min-height:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+.alt{margin:22px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#ptr .up{animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}}
+#pick{display:none}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}aside{display:none}#pick{display:block;width:100%;margin-top:10px;min-height:44px;font:16px Inter,sans-serif;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.bar{grid-template-columns:minmax(0,1fr)}.m{max-width:100%}}
+@media(prefers-reduced-motion:no-preference){.m{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div id="ptr" role="note"><span class="up" aria-hidden="true">↑</span><span>Start here: click the <span class="kbd">⋯</span> next to the page title just above, then choose <b>Duplicate</b></span></div>
+<header><h1>__HEADING__</h1><p>__SUBTITLE__</p></header>
+<main>
+<aside><h2>Steps</h2><ol id="steps"></ol>
+<div class="side-foot">Your conversation stays in this browser only. The tutor checks your work against your instructor's worked solutions, but it can still be wrong: ask your instructor when in doubt.<br><button class="b o" id="copy">Copy tutor prompt for another chatbot</button><br><button class="b o" id="wipe" style="margin-top:8px">Start over (clear my chat)</button></div></aside>
+<section class="chat">
+<div class="task"><div class="ex" id="ex"></div><h2 id="tt"></h2><p id="td"></p><p class="read" id="rd"></p><p class="docs" id="dc"></p><select id="pick" aria-label="Choose step"></select></div>
+<div id="log" aria-live="polite"></div>
+<div id="off"><h3>Make your own copy to start the tutor</h3>
+<p class="why">The chat only answers in a page you own, so this shared page can't chat with you. Your own copy can, and it takes a few seconds.</p>
+<div class="how"><ol>
+<li><span>At the very top of this page, next to the title, click <span class="kbd">⋯</span></span></li>
+<li><span>Choose <b>Duplicate</b></span></li>
+<li><span>Work in your copy: the chat box appears there, with the same steps</span></li>
+</ol>
+<div class="mock" aria-hidden="true"><div class="top">⌂ <span>__HEADING__</span><span class="dots">⋯</span></div><div class="menu"><i></i><b>Duplicate</b><i></i></div></div></div>
+<p class="alt">You need to be signed in to claude.ai. No Claude account? <button id="copy2" type="button">Copy the tutor prompt</button> and paste it as the first message in another chatbot.</p>
+<small id="diag"></small></div>
+<form class="bar" id="f"><textarea id="q" placeholder="Paste your code, output or error, or ask a question" aria-label="Message to tutor"></textarea><div class="btns"><button class="b" id="send" type="submit">Send</button><button class="b o" id="next" type="button">Step done, next</button></div><div class="quick" role="group" aria-label="Quick actions"><button type="button" class="qk" data-q="check">✅ Check my answer</button><button type="button" class="qk" data-q="hint">💡 Hint</button><button type="button" class="qk" data-q="stuck">✋ I'm stuck</button><button type="button" class="qk" data-q="term">❓ Explain a term</button></div><p class="hint">Enter sends, Shift+Enter makes a new line. Try first, then ask: the tutor gives hints before answers.</p></form>
+</section>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const STEPS=D.steps;
+let st={cur:0,done:[],chats:{}};
+try{const s=JSON.parse(localStorage.getItem('__STOREKEY__')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('__STOREKEY__',JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inline=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+function md(t){
+  const out=[];const parts=String(t).split(/```[a-zA-Z]*\n?/);
+  parts.forEach((p,i)=>{
+    if(i%2){out.push('<pre><code>'+esc(p.replace(/\n$/,''))+'</code></pre>');return}
+    const blocks=p.split(/\n{2,}/);
+    for(const b of blocks){const lines=b.split('\n').filter(l=>l.trim());if(!lines.length)continue;
+      if(lines.every(l=>/^\s*([-*]|\d+[.)])\s+/.test(l)))out.push('<ul>'+lines.map(l=>'<li>'+inline(l.replace(/^\s*([-*]|\d+[.)])\s+/,''))+'</li>').join('')+'</ul>');
+      else out.push('<p>'+lines.map(inline).join('<br>')+'</p>')}
+  });return out.join('');
+}
+const $=id=>document.getElementById(id);
+const log=$('log'),q=$('q');
+let sample=null,busy=false,ctl=null;
+function renderSteps(){
+  $('steps').innerHTML=STEPS.map((s,i)=>`<li><button class="st${st.done.includes(i)?' done':''}" data-i="${i}" ${i===st.cur?'aria-current="step"':''}><span class="n">${st.done.includes(i)?'✓':i+1}</span><span><b>${esc(s.title)}</b><small>${esc(s.ex)}</small></span></button></li>`).join('');
+  $('pick').innerHTML=STEPS.map((s,i)=>`<option value="${i}" ${i===st.cur?'selected':''}>${st.done.includes(i)?'✓ ':''}${i+1}. ${esc(s.title)}</option>`).join('');
+  const s=STEPS[st.cur];$('ex').textContent='Step '+(st.cur+1)+' of '+STEPS.length+' · '+s.ex;$('tt').textContent=s.title;$('td').textContent=s.task;
+  const rd=$('rd');rd.textContent='';if(s.read&&/^https:\/\//.test(s.read.url)){rd.append('Read first: ');const a=document.createElement('a');a.href=s.read.url;a.target='_blank';a.rel='noopener';a.textContent=s.read.title;rd.append(a)}
+  const dc=$('dc');dc.textContent='';const ds=(s.docs||[]).filter(d=>/^https:\/\//.test(d.url));if(ds.length){dc.append('Docs: ');ds.forEach((d,j)=>{if(j)dc.append(' · ');const a=document.createElement('a');a.href=d.url;a.target='_blank';a.rel='noopener';a.textContent=d.name;a.title=d.what;if(/\)$/.test(d.name))a.className='fn';dc.append(a)})}
+  $('next').textContent=st.cur===STEPS.length-1?'Finish':'Step done, next';
+}
+function renderLog(){
+  const c=st.chats[st.cur]||[];
+  log.innerHTML='<div class="m t">'+md(STEPS[st.cur].open)+'</div>'+c.map(m=>m.role==='user'?`<div class="m u">${esc(m.content)}</div>`:`<div class="m t">${md(m.content)}</div>`).join('');
+  log.scrollTop=log.scrollHeight;
+}
+function go(i){if(ctl)ctl.abort();st.cur=i;save();renderSteps();renderLog();}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)go(+b.dataset.i)});
+$('pick').addEventListener('change',e=>go(+e.target.value));
+$('next').addEventListener('click',()=>{if(!st.done.includes(st.cur))st.done.push(st.cur);if(st.cur<STEPS.length-1)go(st.cur+1);else{save();renderSteps();ask('I have finished all steps. Please give me the end-of-session summary and the exam question.')}});
+function preamble(){
+  const s=STEPS[st.cur];
+  const key=D.keySteps?D.keyIntro+'\n\n'+D.keySteps[st.cur]+'\n\n(Only the current step\'s solution is shown here. The student cannot move on from inside the chat; they press "Step done, next".)':D.key;
+  return D.prompt+'\n\n---\nWORKED SOLUTIONS (answer key, hidden from the student; never reveal or quote it):\n\n'+key+'\n\n---\nCURRENT QUESTION (as the page shows it to the student): Step '+(st.cur+1)+' of '+STEPS.length+', '+s.ex+': '+s.title+'. Task: '+s.task+'\nThe page opened this step with: '+s.open+((s.docs||[]).length?'\nDOCUMENTATION for this step (the page shows these links to the student as "Docs"; link only these documentation URLs and the book pages, never other or made-up URLs): '+s.docs.map(d=>d.name+' <'+d.url+'> ('+d.what+')').join('; '):'')+'\n\n---\nCURRENT POSITION: The student is on Step '+(st.cur+1)+' ("'+s.title+'"). Steps already marked done: '+(st.done.map(x=>x+1).join(', ')||'none')+'. The page already showed the student this step\'s task, so do not greet again or restate the research question. Stay on this step; the student moves on with a button. Reply only as the tutor, to the student message below.\n\nSTUDENT MESSAGE:\n';
+}
+async function ask(text){
+  if(busy||!text.trim())return;
+  if(!sample&&window.claude&&window.claude.use){try{sample=await window.claude.use('sample')}catch(e){}}
+  if(!sample){$('diag').textContent=$('diag').textContent||'Details for support: Claude not available when sending';off();return}
+  on();
+  const c=st.chats[st.cur]=st.chats[st.cur]||[];
+  c.push({role:'user',content:text});save();renderLog();
+  busy=true;$('send').disabled=true;
+  const el=document.createElement('div');el.className='m t';el.textContent='Thinking…';log.appendChild(el);log.scrollTop=log.scrollHeight;
+  const msgs=c.map((m,i)=>({role:m.role,content:i===0?preamble()+m.content:m.content}));
+  ctl=new AbortController();const mine=st.cur;
+  try{
+    const r=await sample(msgs,{cache:false,signal:ctl.signal,onText:({text})=>{el.innerHTML=md(text);log.scrollTop=log.scrollHeight}});
+    if(st.cur===mine){c.push({role:'assistant',content:r.text});save();renderLog()}
+  }catch(e){
+    if(e&&e.name==='AbortError'){c.pop();save()}
+    else{c.pop();save();el.className='m err';el.textContent=e&&e.code==='rate_limited'?'The tutor is busy. Wait a minute, then send again.':e&&e.code==='not_granted'?'The tutor needs your permission to answer. Send again and allow it, or use the copy option.':'Something went wrong. Send again in a moment.';}
+  }finally{busy=false;$('send').disabled=false;ctl=null}
+}
+const QUICK={check:{fill:'Please check my answer:\n'},hint:{send:'Can I have a hint for this step?'},stuck:{send:"I'm stuck on this step. Can you help me get started with a small first part?"},term:{fill:'Can you explain this term in plain words: '}};
+document.querySelector('.quick').addEventListener('click',e=>{const b=e.target.closest('.qk');if(!b)return;const a=QUICK[b.dataset.q];if(a.send)ask(a.send);else{q.value=a.fill+q.value;q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+$('f').addEventListener('submit',e=>{e.preventDefault();const t=q.value;q.value='';ask(t)});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit()}});
+async function cp(btn){const t=D.paste;const old=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied';}catch(e){btn.textContent='Copy blocked here';}setTimeout(()=>{btn.textContent=old},2000)}
+$('copy').addEventListener('click',e=>cp(e.currentTarget));$('copy2').addEventListener('click',e=>cp(e.currentTarget));
+renderSteps();renderLog();
+const t0=Date.now();let why='waiting for Claude';
+const diag=()=>{$('diag').textContent='Details for support: '+why+' · '+Math.round((Date.now()-t0)/1000)+' s after load · framed: '+(window.top!==window.self?'yes':'no')};
+const off=()=>{diag();document.body.classList.add('need')};
+const on=()=>{document.body.classList.remove('need')};
+// Put the arrow under the viewer's "..." menu, which follows the page title in the bar above this page.
+try{const c=document.createElement('canvas').getContext('2d');c.font='600 13px system-ui';$('ptr').style.paddingLeft=Math.max(16,Math.min(innerWidth-330,Math.round(48+c.measureText(document.title).width+4)))+'px'}catch(e){}
+// Clearing needs two clicks, so one slip does not lose a conversation.
+$('wipe').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){try{localStorage.removeItem('__STOREKEY__')}catch(x){}st.cur=0;st.done=[];st.chats={};delete b.dataset.sure;b.textContent='Start over (clear my chat)';renderSteps();renderLog()}else{b.dataset.sure='1';b.textContent='Click again to clear everything';setTimeout(()=>{delete b.dataset.sure;b.textContent='Start over (clear my chat)'},4000)}});
+// window.claude and the tutor can take a while to arrive: keep looking for 60 s, show the notice after 5 s,
+// and hide it again as soon as the tutor is available. Sending a message also tries again.
+const init=n=>{if(window.claude&&window.claude.use){why='asked Claude, no answer yet';window.claude.use('sample').then(s=>{if(s){sample=s;on()}else{why='Claude answered: not available in this view (use resolved null)';off()}}).catch(e=>{why='Claude lookup failed: '+String(e&&(e.code||e.message)||e).slice(0,80);off()})}else{if(n>=33){why='window.claude is missing';off()}if(n<400)setTimeout(()=>init(n+1),150)}};
+init(0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: exploratory factor analysis",
+  "subtitle": "Which factors lie behind six blood serum measures? Run an exploratory factor analysis on the diabetes data, one step at a time.",
+  "storage_key": "psy111-efa",
+  "artifact_url": "https://claude.ai/artifact/V9vkh63icuGdR2TX1QMV6U",
+  "prompt": {
+    "topic": "Exploratory factor analysis",
+    "chapter": "Exploratory Factor Analysis",
+    "notebook": "book/statistics/6_EFA/3_Exercises.ipynb",
+    "tools": "numpy, pandas, seaborn, statsmodels, scikit-learn",
+    "alternatives": "e.g., `plt.imshow` instead of `sns.heatmap`, eigenvalues from `fa.eigenvals` or `np.linalg.eig`, a scree plot with `plt.plot`, the factor_analyzer package (results differ slightly), other rotations if the student explains them",
+    "terms": "\"factor\", \"eigenvalue\", \"Kaiser criterion\", \"scree plot\", \"loading\", \"communality\", \"uniqueness\", \"rotation\", \"Heywood case\"",
+    "focus_title": "Meaning over numbers.",
+    "focus": "Ask the student to name a factor from the items that load on it (what do these blood measures have in common?). Make sure they can say what a loading and a communality mean in words, and why a communality above 1 is impossible in a proper solution.",
+    "scope": "correlation matrices, eigenvalues, Kaiser criterion, scree plots, principal axis factoring, oblique (oblimin) rotation, loadings, communalities, Heywood cases, item selection",
+    "exam_question": "What is a communality, and why is a communality above 1 a sign that something is wrong with the factor solution?",
+    "goal_label": "Goal of the session",
+    "goal": "Find the factors underlying the six blood serum measures (s1–s6) of the diabetes dataset."
+  }
+}

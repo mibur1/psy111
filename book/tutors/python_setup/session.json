@@ -1,0 +1,21 @@
+{
+  "title": "PSY111 Tutor",
+  "heading": "PSY111 Tutor: setting up Python",
+  "subtitle": "Get Python running on your computer and in Colab, and learn your way around scripts, notebooks and environments.",
+  "storage_key": "psy111-python-setup",
+  "artifact_url": "https://claude.ai/artifact/5Gef56HzuwhZtKpBB6A61G",
+  "prompt": {
+    "topic": "Setting up Python",
+    "chapter": "Installing Python",
+    "notebook": "book/introduction/1_Setup/3_Exercises.ipynb",
+    "tools": "VS Code, Jupyter notebooks, Google Colab, conda via Miniforge",
+    "alternatives": "e.g., `conda env list` or `conda info --envs`, `pip list` or `conda list`, the Miniforge Prompt or any terminal where conda works",
+    "terms": "\"environment\", \"interpreter\", \"kernel\", \"terminal\"",
+    "focus_title": "Understanding over clicking.",
+    "focus": "Students often follow the clicks without knowing what they did. After each task, ask what the command or setting changed (which environment is active, which interpreter runs the code, where the file is saved). Many problems here depend on the student's computer (Windows, macOS, Linux): ask which system they use before giving system-specific instructions.",
+    "scope": "installing Miniforge, conda environments, pip, VS Code, the Python and Jupyter extensions, scripts vs notebooks, Google Colab",
+    "exam_question": "Why do we work in a separate conda environment for each project, and how do you create, activate and delete one?",
+    "goal_label": "Goal of the session",
+    "goal": "Have a working Python setup (local and in Colab), and know the difference between a script, a notebook and an environment."
+  }
+}
